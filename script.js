@@ -126,7 +126,7 @@ function toggleCart() {
     document.getElementById('cart-modal').classList.toggle('active');
     updateCartUI();
 }
-document.getElementById('order-form').addEventListener('submit', async function(e) {
+//document.getElementById('order-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
     const form = e.target;
