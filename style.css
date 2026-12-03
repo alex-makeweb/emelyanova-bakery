@@ -1,12 +1,15 @@
 :root {
-    --primary-blue: #1e3a8a;
-    --primary-blue-hover: #172554;
-    --bg-light: #f8fafc;
-    --card-bg: #ffffff;
+    --primary-blue: #1d4ed8;       /* Насыщенный синий акцент */
+    --primary-blue-hover: #1e3a8a; /* Тёмно-синий при наведении */
+    --blue-soft: #eff6ff;          /* Лёгкий синий оттенок для плашек */
+    --bg-light: #e2e8f0;           /* Заметный светло-серый фон всей страницы */
+    --card-bg: #ffffff;            /* Белые карточки для контраста на сером фоне */
+    --slate-dark: #334155;         /* Глубокий серый (графит) для акцентов */
     --text-dark: #0f172a;
     --text-muted: #475569;
-    --border-gray: #e2e8f0;
+    --border-gray: #cbd5e1;        /* Чёткие серые границы */
 }
+
 
 * {
     box-sizing: border-box;
@@ -28,6 +31,43 @@ body {
     padding-left: 32px;
     padding-right: 32px;
 }
+/* Синяя полоса сверху шапки для акцента */
+header {
+    background-color: var(--card-bg);
+    border-top: 4px solid var(--primary-blue);
+    border-bottom: 1px solid var(--border-gray);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Первый экран с мягким сине-серым градиентом */
+.hero {
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--border-gray);
+    background: linear-gradient(180deg, var(--blue-soft) 0%, #f1f5f9 100%);
+}
+
+/* Тёмно-серый графитовый подвал */
+footer {
+    background-color: var(--slate-dark);
+    color: #e2e8f0;
+    padding: 28px 0;
+    font-size: 13px;
+}
+
+/* Сообщение об успешной отправке заказа */
+.order-success {
+    background-color: var(--blue-soft);
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue-hover);
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
 
 .product-card {
     background-color: var(--card-bg);
