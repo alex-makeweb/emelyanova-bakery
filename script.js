@@ -1,15 +1,16 @@
 const SHEET_CSV_URL = ""; 
 
 const DEMO_PRODUCTS = [
-    { id: 1, title: "Муссовое пирожное «Банан»", price: 290, desc: "Нежный банановый мусс с карамельной начинкой в корпусе из белого шоколада.", img: "img/cake-1.jpeg" },
-    { id: 2, title: "Муссовое пирожное «Манго»", price: 320, desc: "Тропический мусс из спелого манго с жидким центром маракуйи.", img: "img/cake-2.jpeg" },
-    { id: 3, title: "Пирожное «Кофейное зерно»", price: 280, desc: "Кофейно-сливочный мусс с шоколадным бисквитом и глазурью.", img: "img/cake-3.jpeg" },
-    { id: 4, title: "Муссовое пирожное «Яблоко»", price: 310, desc: "Лёгкий ванильный мусс с начинкой из печёного яблока и корицы.", img: "img/cake-4.jpeg" },
-    { id: 5, title: "Десерт «Шоколадный трюфель»", price: 330, desc: "Насыщенный ганаш из тёмного бельгийского шоколада.", img: "img/cake-5.jpeg" },
-    { id: 6, title: "Авторский набор десертов", price: 350, desc: "Фирменное пирожное ручной работы из натуральных сливок.", img: "img/cake-6.jpeg" }
+    { id: 1, category: "Муссовые", weight: "110 г", title: "Муссовое пирожное «Банан»", price: 290, desc: "Нежный банановый мусс с карамельной начинкой в корпусе из белого шоколада.", img: "img/cake-1.jpeg" },
+    { id: 2, category: "Муссовые", weight: "115 г", title: "Муссовое пирожное «Манго»", price: 320, desc: "Тропический мусс из спелого манго с жидким центром маракуйи.", img: "img/cake-2.jpeg" },
+    { id: 3, category: "Классика", weight: "100 г", title: "Пирожное «Кофейное зерно»", price: 280, desc: "Кофейно-сливочный мусс с шоколадным бисквитом и глазурью.", img: "img/cake-3.jpeg" },
+    { id: 4, category: "Муссовые", weight: "120 г", title: "Муссовое пирожное «Яблоко»", price: 310, desc: "Лёгкий ванильный мусс с начинкой из печёного яблока и корицы.", img: "img/cake-4.jpeg" },
+    { id: 5, category: "Классика", weight: "95 г", title: "Десерт «Шоколадный трюфель»", price: 330, desc: "Насыщенный ганаш из тёмного бельгийского шоколада.", img: "img/cake-5.jpeg" },
+    { id: 6, category: "Наборы", weight: "450 г", title: "Авторский набор десертов", price: 1150, desc: "Ассорти из 4 фирменных пирожных ручной работы в подарочной коробке.", img: "img/cake-6.jpeg" }
 ];
 
 let products = [];
+let currentCategory = 'all';
 let cart = {};
 
 async function loadProducts() {
@@ -32,7 +33,9 @@ async function loadProducts() {
                 price: Number(cols[2]),
                 desc: cols[3],
                 img: cols[4],
-                active: cols[5] ? cols[5].toLowerCase() !== 'нет' : true
+                active: cols[5] ? cols[5].toLowerCase() !== 'нет' : true,
+                category: cols[6] || "Классика",
+                weight: cols[7] || "110 г"
             };
         }).filter(p => p.title && p.active);
 
@@ -43,18 +46,34 @@ async function loadProducts() {
     }
 }
 
+function filterProducts(category, btn) {
+    currentCategory = category;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts();
+}
+
 function renderProducts() {
     const grid = document.getElementById('products-grid');
-    grid.innerHTML = products.map(p => `
-        <div class="product-card">
-            <img src="${p.img}" alt="${p.title}" class="product-img" onerror="this.src='https://placehold.co'">
-            <div class="product-body">
-                <h3 class="product-title">${p.title}</h3>
-                <p class="product-desc">${p.desc}</p>
-                <div class="product-footer">
-                    <span class="product-price">${p.price} ₽</span>
-                    <button class="add-btn" onclick="addToCart('${p.id}')">В корзину</button>
+    const filtered = currentCategory === 'all' 
+        ? products 
+        : products.filter(p => p.category === currentCategory);
+
+    grid.innerHTML = filtered.map(p => `
+        <div class="card">
+            <div>
+                <div class="card-img-wrap">
+                    <img src="${p.img}" alt="${p.title}" onerror="this.src='https://placehold.co'">
+                    ${p.weight ? `<span class="weight-tag">${p.weight}</span>` : ''}
                 </div>
+                <div class="card-body">
+                    <div class="card-title">${p.title}</div>
+                    <p class="card-desc">${p.desc}</p>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="price">${p.price} ₽</span>
+                <button class="add-btn" onclick="addToCart('${p.id}')">+ В корзину</button>
             </div>
         </div>
     `).join('');
@@ -118,14 +137,15 @@ function updateCartUI() {
 
     container.innerHTML = html;
     countEl.textContent = totalQty;
-    totalEl.textContent = `Итого: ${totalPrice} ₽`;
+    totalEl.textContent = `${totalPrice} ₽`;
     hiddenInput.value = orderSummaryText.join('\n') + `\n\nИТОГО: ${totalPrice} ₽`;
 }
 
 function toggleCart() {
-    document.getElementById('cart-modal').classList.toggle('active');
+    document.getElementById('cart-modal').classList.toggle('open');
     updateCartUI();
 }
+
 document.getElementById('order-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
