@@ -10,61 +10,92 @@
 
     <header>
         <div class="container header-inner">
-            <div class="logo">Кондитерская Ольги Емельяновой</div>
+            <a href="#" class="logo">Кондитерская <span>Ольги Емельяновой</span></a>
+            <nav>
+                <a href="#catalog">Ассортимент</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
             <button class="cart-btn" onclick="toggleCart()">
-                Корзина (<span id="cart-count">0</span>)
+                Корзина <span class="cart-badge" id="cart-count">0</span>
             </button>
         </div>
     </header>
 
-    <section class="hero">
+    <!-- Контрастный Hero-блок как в кофейне, но в сине-серой гамме -->
+    <section class="hero-section">
         <div class="container">
-            <h1>Авторские пирожные с доставкой и самовывозом</h1>
-            <p>Свежая выпечка и десерты из натуральных ингредиентов. Оформите заказ онлайн — мы свяжемся с вами для подтверждения.</p>
+            <div class="hero-card">
+                <div class="hero-content">
+                    <span class="badge">Свежие десерты ручной работы</span>
+                    <h1>Авторские пирожные с доставкой и самовывозом</h1>
+                    <p>Готовим из натуральных сливок, бельгийского шоколада и свежих ягод. Выберите любимые десерты — мы свяжемся с вами для подтверждения заказа.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn-primary">Смотреть меню</a>
+                        <a href="#contacts" class="btn-secondary">Условия и контакты</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="img/cake-1.jpeg" alt="Авторские пирожные">
+                </div>
+            </div>
         </div>
     </section>
 
-    <main class="container catalog-section">
-        <h2 class="section-title">Ассортимент пирожных</h2>
-        <div class="products-grid" id="products-grid"></div>
+    <!-- Секция меню с фильтрами -->
+    <main class="menu-section" id="catalog">
+        <div class="container">
+            <div class="menu-header">
+                <h2>Ассортимент пирожных</h2>
+                <div class="filters" id="category-filters">
+                    <button class="filter-btn active" onclick="filterProducts('all', this)">Все</button>
+                    <button class="filter-btn" onclick="filterProducts('Муссовые', this)">Муссовые</button>
+                    <button class="filter-btn" onclick="filterProducts('Классика', this)">Классика</button>
+                    <button class="filter-btn" onclick="filterProducts('Наборы', this)">Наборы</button>
+                </div>
+            </div>
+
+            <div class="menu-grid" id="products-grid"></div>
+        </div>
     </main>
 
-    <footer>
-        <div class="container footer-inner">
-            <div>© 2026 Кондитерская Ольги Емельяновой. Все права защищены.</div>
-            <div>Приём заказов: ежедневно с 11:00 до 20:00</div>
+    <!-- Подвал как в кофейне -->
+    <footer id="contacts">
+        <div class="container footer-grid">
+            <div>
+                <h3>Кондитерская Ольги Емельяновой</h3>
+                <p>Свежие авторские пирожные каждый день под заказ и в наличии</p>
+            </div>
+            <div>
+                <h3>График и связь</h3>
+                <p>Приём заказов: ежедневно • 09:00 – 20:00</p>
+            </div>
         </div>
     </footer>
 
-    <!-- Окно корзины -->
+    <!-- Модальное окно корзины -->
     <div class="modal-overlay" id="cart-modal">
-        <div class="modal">
+        <div class="modal-box">
             <div class="modal-header">
                 <h3>Ваш заказ</h3>
                 <button class="close-btn" onclick="toggleCart()">&times;</button>
             </div>
             
-            <div id="cart-items-container"></div>
-            <div class="cart-total" id="cart-total">Итого: 0 ₽</div>
+            <div class="cart-items" id="cart-items-container"></div>
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span id="cart-total">0 ₽</span>
+            </div>
 
             <form id="order-form" action="https://formsubmit.co/vyhodsasa5@gmail.com" method="POST">
                 <input type="hidden" name="_subject" value="Новый заказ пирожных с сайта!">
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="Состав_заказа" id="hidden-order-details">
 
-                <div class="form-group">
-                    <label>Ваше имя *</label>
-                    <input type="text" name="Имя" required placeholder="Иван Иванов">
-                </div>
-                <div class="form-group">
-                    <label>Телефон для связи *</label>
-                    <input type="tel" name="Телефон" required placeholder="+7 (999) 000-00-00">
-                </div>
-                <div class="form-group">
-                    <label>Комментарий (доставка / самовывоз, время)</label>
-                    <textarea name="Комментарий" rows="2" placeholder="Например: самовывоз завтра к 14:00"></textarea>
-                </div>
-                <button type="submit" class="submit-btn" id="submit-order-btn">Отправить заявку</button>
+                <input type="text" class="order-input" name="Имя" required placeholder="Ваше имя *">
+                <input type="tel" class="order-input" name="Телефон" required placeholder="Телефон для связи *">
+                <input type="text" class="order-input" name="Комментарий" placeholder="Комментарий (доставка / самовывоз, время)">
+                
+                <button type="submit" class="submit-order-btn" id="submit-order-btn">Отправить заявку</button>
             </form>
         </div>
     </div>
