@@ -134,32 +134,49 @@ document.getElementById('order-form').addEventListener('submit', async function(
     const originalText = submitBtn.textContent;
     
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Отправка...';
+    submitBtn.textContent = 'Отправляем заказ...';
+
+    // Прерываем ожидание через 8 секунд, если сеть тормозит
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
         const response = await fetch(form.action, {
             method: 'POST',
             body: new FormData(form),
-            headers: {
-                'Accept': 'application/json'
-            }
+            headers: { 'Accept': 'application/json' },
+            signal: controller.signal
         });
 
+        clearTimeout(timeoutId);
+
         if (response.ok) {
-            alert('Спасибо! Ваш заказ отправлен. Мы скоро свяжемся с вами.');
             cart = {};
             form.reset();
             updateCartUI();
-            toggleCart();
+            
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '<div class="order-success">Заказ успешно отправлен! Мы скоро свяжемся с вами для подтверждения.</div>';
+            
+            setTimeout(() => {
+                toggleCart();
+            }, 2500);
         } else {
-            alert('Ошибка при отправке. Проверьте, что сайт запущен через сервер или GitHub Pages.');
+            throw new Error('Ошибка сервера');
         }
     } catch (error) {
-        alert('Не удалось отправить заказ. Запустите сайт через GitHub Pages или Live Server.');
+        clearTimeout(timeoutId);
+        submitBtn.textContent = 'Ошибка. Попробуйте ещё раз';
+        setTimeout(() => {
+            submitBtn.textContent = originalText;
+        }, 3000);
     } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
+        if (submitBtn.textContent === 'Отправляем заказ...') {
+            submitBtn.textContent = originalText;
+        }
     }
 });
+
 
 loadProducts();
