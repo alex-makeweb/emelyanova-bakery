@@ -134,21 +134,14 @@ document.getElementById('order-form').addEventListener('submit', async function(
     const originalText = submitBtn.textContent;
     
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Отправляем заказ...';
-
-    // Прерываем ожидание через 8 секунд, если сеть тормозит
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    submitBtn.textContent = 'Отправляем заявку...';
 
     try {
         const response = await fetch(form.action, {
             method: 'POST',
             body: new FormData(form),
-            headers: { 'Accept': 'application/json' },
-            signal: controller.signal
+            headers: { 'Accept': 'application/json' }
         });
-
-        clearTimeout(timeoutId);
 
         if (response.ok) {
             cart = {};
@@ -156,7 +149,7 @@ document.getElementById('order-form').addEventListener('submit', async function(
             updateCartUI();
             
             const container = document.getElementById('cart-items-container');
-            container.innerHTML = '<div class="order-success">Заказ успешно отправлен! Мы скоро свяжемся с вами для подтверждения.</div>';
+            container.innerHTML = '<div class="order-success">Заказ успешно отправлен! Мы скоро свяжемся с вами.</div>';
             
             setTimeout(() => {
                 toggleCart();
@@ -165,18 +158,16 @@ document.getElementById('order-form').addEventListener('submit', async function(
             throw new Error('Ошибка сервера');
         }
     } catch (error) {
-        clearTimeout(timeoutId);
         submitBtn.textContent = 'Ошибка. Попробуйте ещё раз';
         setTimeout(() => {
             submitBtn.textContent = originalText;
         }, 3000);
     } finally {
         submitBtn.disabled = false;
-        if (submitBtn.textContent === 'Отправляем заказ...') {
+        if (submitBtn.textContent === 'Отправляем заявку...') {
             submitBtn.textContent = originalText;
         }
     }
 });
-
 
 loadProducts();
