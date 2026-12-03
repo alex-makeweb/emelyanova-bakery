@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кондитерская Ольги Емельяновой — Авторские пирожные</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Кондитерская Ольги Емельяновой</div>
+            <button class="cart-btn" onclick="toggleCart()">
+                Корзина (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Авторские пирожные с доставкой и самовывозом</h1>
+            <p>Свежая выпечка и десерты из натуральных ингредиентов. Оформите заказ онлайн — мы свяжемся с вами для подтверждения.</p>
+        </div>
+    </section>
+
+    <main class="container catalog-section">
+        <h2 class="section-title">Ассортимент пирожных</h2>
+        <div class="products-grid" id="products-grid"></div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>© 2026 Кондитерская Ольги Емельяновой. Все права защищены.</div>
+            <div>Приём заказов: ежедневно с 11:00 до 20:00</div>
+        </div>
+    </footer>
+
+    <!-- Окно корзины -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Ваш заказ</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            
+            <div id="cart-items-container"></div>
+            <div class="cart-total" id="cart-total">Итого: 0 ₽</div>
+
+            <form id="order-form" action="https://formsubmit.co/vyhodsasa5@gmail.com/" method="POST">
+                <input type="hidden" name="_subject" value="Новый заказ пирожных с сайта!">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="Состав_заказа" id="hidden-order-details">
+
+                <div class="form-group">
+                    <label>Ваше имя *</label>
+                    <input type="text" name="Имя" required placeholder="Иван Иванов">
+                </div>
+                <div class="form-group">
+                    <label>Телефон для связи *</label>
+                    <input type="tel" name="Телефон" required placeholder="+7 (999) 000-00-00">
+                </div>
+                <div class="form-group">
+                    <label>Комментарий (доставка / самовывоз, время)</label>
+                    <textarea name="Комментарий" rows="2" placeholder="Например: самовывоз завтра к 14:00"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submit-order-btn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
