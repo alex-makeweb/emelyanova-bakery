@@ -8,20 +8,24 @@
 </head>
 <body>
 
-    <header>
+    <header class="site-header">
         <div class="container header-inner">
-            <a href="#" class="logo">Кондитерская <span>Ольги Емельяновой</span></a>
-            <nav>
+            <a href="#" class="logo">
+                Кондитерская <span>Ольги Емельяновой</span>
+            </a>
+            <nav class="nav-links">
                 <a href="#catalog">Ассортимент</a>
                 <a href="#contacts">Контакты</a>
             </nav>
-            <button class="cart-btn" onclick="toggleCart()">
-                Корзина <span class="cart-badge" id="cart-count">0</span>
+            <button class="cart-btn" onclick="toggleCart()" aria-label="Открыть корзину">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <span>Корзина</span>
+                <span class="cart-badge" id="cart-count">0</span>
             </button>
         </div>
     </header>
 
-    <!-- Контрастный Hero-блок как в кофейне, но в сине-серой гамме -->
+    <!-- Hero-блок в благородной сине-серой гамме -->
     <section class="hero-section">
         <div class="container">
             <div class="hero-card">
@@ -33,9 +37,6 @@
                         <a href="#catalog" class="btn-primary">Смотреть меню</a>
                         <a href="#contacts" class="btn-secondary">Условия и контакты</a>
                     </div>
-                </div>
-                <div class="hero-image">
-                    <img src="img/cake-1.jpeg" alt="Авторские пирожные">
                 </div>
             </div>
         </div>
@@ -58,31 +59,33 @@
         </div>
     </main>
 
-    <!-- Подвал как в кофейне -->
-    <footer id="contacts">
+    <!-- Подвал -->
+    <footer class="site-footer" id="contacts">
         <div class="container footer-grid">
-            <div>
+            <div class="footer-col">
                 <h3>Кондитерская Ольги Емельяновой</h3>
-                <p>Свежие авторские пирожные каждый день под заказ и в наличии</p>
+                <p>Свежие авторские пирожные каждый день под заказ и в наличии.</p>
             </div>
-            <div>
+            <div class="footer-col">
                 <h3>График и связь</h3>
                 <p>Приём заказов: ежедневно • 09:00 – 20:00</p>
+                <p class="footer-contacts-sub">Телефон / WhatsApp: +7 (999) 000-00-00</p>
             </div>
         </div>
     </footer>
 
     <!-- Модальное окно корзины -->
-    <div class="modal-overlay" id="cart-modal">
+    <div class="modal-overlay" id="cart-modal" role="dialog" aria-modal="true">
         <div class="modal-box">
             <div class="modal-header">
                 <h3>Ваш заказ</h3>
-                <button class="close-btn" onclick="toggleCart()">&times;</button>
+                <button class="close-btn" onclick="toggleCart()" aria-label="Закрыть">&times;</button>
             </div>
             
             <div class="cart-items" id="cart-items-container"></div>
+            
             <div class="cart-total">
-                <span>Итого:</span>
+                <span>Итого к оплате:</span>
                 <span id="cart-total">0 ₽</span>
             </div>
 
@@ -91,9 +94,15 @@
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="Состав_заказа" id="hidden-order-details">
 
-                <input type="text" class="order-input" name="Имя" required placeholder="Ваше имя *">
-                <input type="tel" class="order-input" name="Телефон" required placeholder="Телефон для связи *">
-                <input type="text" class="order-input" name="Комментарий" placeholder="Комментарий (доставка / самовывоз, время)">
+                <div class="form-group">
+                    <input type="text" class="order-input" name="Имя" required placeholder="Ваше имя *">
+                </div>
+                <div class="form-group">
+                    <input type="tel" class="order-input" name="Телефон" required placeholder="Телефон для связи *">
+                </div>
+                <div class="form-group">
+                    <input type="text" class="order-input" name="Комментарий" placeholder="Комментарий (доставка / самовывоз, время)">
+                </div>
                 
                 <button type="submit" class="submit-order-btn" id="submit-order-btn">Отправить заявку</button>
             </form>
@@ -103,3 +112,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+
